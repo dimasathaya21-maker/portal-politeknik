@@ -2,23 +2,31 @@
 
 namespace App\Providers;
 
+use App\Models\Setting;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
         //
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-        //
+        Carbon::setLocale('id');
+
+        View::composer(['layouts.public', 'home', 'partners.*', 'internships.*', 'news.*', 'announcements.*'], function ($view): void {
+            if (! $view->offsetExists('settings')) {
+                $settings = Schema::hasTable('settings')
+                    ? Setting::allAsArray()
+                    : [];
+
+                $view->with('settings', $settings);
+            }
+        });
     }
 }
