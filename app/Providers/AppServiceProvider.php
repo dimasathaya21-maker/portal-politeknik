@@ -19,14 +19,17 @@ class AppServiceProvider extends ServiceProvider
     {
         Carbon::setLocale('id');
 
-        View::composer(['layouts.public', 'home', 'partners.*', 'internships.*', 'news.*', 'announcements.*'], function ($view): void {
-            if (! $view->offsetExists('settings')) {
-                $settings = Schema::hasTable('settings')
-                    ? Setting::allAsArray()
-                    : [];
+        View::composer(
+            ['layouts.public', 'layouts.admin', 'home', 'partners.*', 'internships.*', 'news.*', 'announcements.*', 'admin.*'],
+            function ($view): void {
+                if (! $view->offsetExists('settings')) {
+                    $settings = Schema::hasTable('settings')
+                        ? Setting::allAsArray()
+                        : [];
 
-                $view->with('settings', $settings);
+                    $view->with('settings', $settings);
+                }
             }
-        });
+        );
     }
 }
