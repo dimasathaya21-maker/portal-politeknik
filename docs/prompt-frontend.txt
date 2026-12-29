@@ -1,0 +1,9 @@
+Baca AGENTS.md, docs/PRD.md, dan folder design/. Bangun halaman publik di Laravel:
+1. Buat migration, model, relasi, dan seeder data contoh untuk partners, internships, news, announcements, study_programs, facilities, dan settings sesuai PRD.
+2. Buat halaman beranda, daftar mitra, daftar lowongan (pencarian, filter mitra, reset), detail lowongan, serta detail berita dan pengumuman.
+3. Gunakan Blade dengan layout dan komponen, Tailwind CSS lewat Vite, dan Alpine.js. Ikuti desain di design/.
+4. Responsif untuk lebar 360 px dan 1366 px.
+Jangan membuat halaman admin dulu dan jangan mengubah .env. Setelah selesai, jalankan migrate dan seeder, lalu jelaskan file yang dibuat dengan bahasa sederhana.
+
+Perbaikan:
+Gambar hero di beranda memuat tulisan "Politeknik Negeri Jakarta". Ganti dengan gambar gedung kampus tanpa tulisan atau logo institusi nyata, lalu simpan di folder public/images.

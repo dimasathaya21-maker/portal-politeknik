@@ -4,10 +4,10 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
+use App\Support\MediaStorage;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class ProfileSettingController extends Controller
 {
@@ -55,15 +55,12 @@ class ProfileSettingController extends Controller
         }
 
         if ($request->hasFile('director_photo')) {
-            $current = Setting::getValue('director_photo');
-            if ($current && str_starts_with($current, 'storage/')) {
-                Storage::disk('public')->delete(substr($current, strlen('storage/')));
-            }
+            MediaStorage::delete(Setting::getValue('director_photo'));
 
-            $path = $request->file('director_photo')->store('settings', 'public');
+            $photoPath = MediaStorage::upload($request->file('director_photo'), 'settings');
             Setting::query()->updateOrCreate(
                 ['key' => 'director_photo'],
-                ['value' => 'storage/'.$path, 'group' => 'director']
+                ['value' => $photoPath, 'group' => 'director']
             );
         }
 

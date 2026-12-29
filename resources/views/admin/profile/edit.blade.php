@@ -50,7 +50,7 @@
                 <x-admin.field-error name="director_photo" />
                 @if (! empty($settings['director_photo']))
                     <div class="pt-1">
-                        <img src="{{ asset($settings['director_photo']) }}" alt="Foto Direktur" class="w-20 h-24 object-cover rounded border border-light-outline-variant">
+                        <img src="{{ str_starts_with($settings['director_photo'], 'http') ? $settings['director_photo'] : asset($settings['director_photo']) }}" alt="Foto Direktur" class="w-20 h-24 object-cover rounded border border-light-outline-variant">
                     </div>
                 @endif
             </div>

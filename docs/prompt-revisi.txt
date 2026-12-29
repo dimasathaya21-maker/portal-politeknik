@@ -1,0 +1,5 @@
+Revisi 1 (Stitch):
+Pada Beranda versi desktop dan mobile, tambahkan bagian "Mitra Industri" berisi logo mitra dengan tombol "Lihat Semua Mitra", dan bagian "Lowongan Magang Terbaru" berisi 3 kartu lowongan dengan tombol "Lihat Semua Lowongan". Letakkan keduanya di atas footer. Jika sudah ada, buat lebih menonjol. Jangan ubah bagian lain.
+
+Revisi 2 (Stitch):
+Pada halaman Lowongan Magang versi desktop dan mobile, tambahkan label sisa hari pendaftaran pada setiap kartu lowongan, tombol "Reset Filter" di dekat kolom pencarian, dan tampilan pesan "Lowongan tidak ditemukan" jika hasil pencarian kosong. Jangan ubah bagian lain.

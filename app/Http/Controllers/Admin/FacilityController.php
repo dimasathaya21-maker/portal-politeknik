@@ -4,11 +4,11 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Facility;
+use App\Support\MediaStorage;
 use App\Support\SlugHelper;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class FacilityController extends Controller
 {
@@ -40,8 +40,7 @@ class FacilityController extends Controller
         $validated['is_active'] = $request->boolean('is_active');
 
         if ($request->hasFile('image')) {
-            $path = $request->file('image')->store('facilities', 'public');
-            $validated['image_path'] = 'storage/'.$path;
+            $validated['image_path'] = MediaStorage::upload($request->file('image'), 'facilities');
         }
 
         unset($validated['image']);
@@ -66,11 +65,10 @@ class FacilityController extends Controller
         $validated['is_active'] = $request->boolean('is_active');
 
         if ($request->hasFile('image')) {
-            $this->deleteStoredImage($facility->image_path);
-            $path = $request->file('image')->store('facilities', 'public');
-            $validated['image_path'] = 'storage/'.$path;
+            MediaStorage::delete($facility->image_path);
+            $validated['image_path'] = MediaStorage::upload($request->file('image'), 'facilities');
         } elseif ($request->boolean('remove_image')) {
-            $this->deleteStoredImage($facility->image_path);
+            MediaStorage::delete($facility->image_path);
             $validated['image_path'] = null;
         }
 
@@ -87,7 +85,7 @@ class FacilityController extends Controller
     {
         $imagePath = $facility->image_path;
         $facility->delete();
-        $this->deleteStoredImage($imagePath);
+        MediaStorage::delete($imagePath);
 
         return redirect()
             ->route('admin.facilities.index')
@@ -113,12 +111,5 @@ class FacilityController extends Controller
             'image.mimes' => 'Format foto harus JPG, PNG, atau WebP.',
             'image.max' => 'Ukuran foto maksimal 2 MB.',
         ]);
-    }
-
-    private function deleteStoredImage(?string $path): void
-    {
-        if ($path && str_starts_with($path, 'storage/')) {
-            Storage::disk('public')->delete(substr($path, strlen('storage/')));
-        }
     }
 }

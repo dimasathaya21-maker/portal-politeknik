@@ -1,0 +1,8 @@
+Baca AGENTS.md dan docs/PRD.md. Buat halaman admin sesuai PRD:
+1. Login dan logout memakai autentikasi bawaan Laravel, tanpa halaman pendaftaran. Batasi percobaan login.
+2. Seeder akun admin mengambil email dan password dari ADMIN_EMAIL dan ADMIN_PASSWORD di .env lewat file config. Jangan menulis password di kode.
+3. Dashboard berisi jumlah mitra, lowongan aktif, dan berita.
+4. CRUD untuk partners (dengan upload logo), internships, news, announcements, study_programs, facilities, serta edit sambutan dan visi-misi.
+5. Validasi sesuai PRD, mitra yang masih punya lowongan tidak bisa dihapus, dan ada konfirmasi sebelum menghapus.
+6. Tampilan rapi di 360 px dan 1366 px.
+Jangan mengubah desain halaman publik. Jalankan seeder admin saja agar data lain tidak dobel, lalu jelaskan alurnya dengan bahasa sederhana.

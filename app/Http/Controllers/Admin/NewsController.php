@@ -4,11 +4,11 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\News;
+use App\Support\MediaStorage;
 use App\Support\SlugHelper;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class NewsController extends Controller
 {
@@ -40,8 +40,7 @@ class NewsController extends Controller
         $validated['published_at'] = $validated['published_at'] ?: now();
 
         if ($request->hasFile('image')) {
-            $path = $request->file('image')->store('news', 'public');
-            $validated['image_path'] = 'storage/'.$path;
+            $validated['image_path'] = MediaStorage::upload($request->file('image'), 'news');
         }
 
         unset($validated['image']);
@@ -66,11 +65,10 @@ class NewsController extends Controller
         $validated['published_at'] = $validated['published_at'] ?: $news->published_at ?? now();
 
         if ($request->hasFile('image')) {
-            $this->deleteStoredImage($news->image_path);
-            $path = $request->file('image')->store('news', 'public');
-            $validated['image_path'] = 'storage/'.$path;
+            MediaStorage::delete($news->image_path);
+            $validated['image_path'] = MediaStorage::upload($request->file('image'), 'news');
         } elseif ($request->boolean('remove_image')) {
-            $this->deleteStoredImage($news->image_path);
+            MediaStorage::delete($news->image_path);
             $validated['image_path'] = null;
         }
 
@@ -87,7 +85,7 @@ class NewsController extends Controller
     {
         $imagePath = $news->image_path;
         $news->delete();
-        $this->deleteStoredImage($imagePath);
+        MediaStorage::delete($imagePath);
 
         return redirect()
             ->route('admin.news.index')
@@ -116,12 +114,5 @@ class NewsController extends Controller
             'image.mimes' => 'Format gambar harus JPG, PNG, atau WebP.',
             'image.max' => 'Ukuran gambar maksimal 2 MB.',
         ]);
-    }
-
-    private function deleteStoredImage(?string $path): void
-    {
-        if ($path && str_starts_with($path, 'storage/')) {
-            Storage::disk('public')->delete(substr($path, strlen('storage/')));
-        }
     }
 }

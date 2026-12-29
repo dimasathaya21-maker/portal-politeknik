@@ -10,6 +10,12 @@
         $greetingParagraphs = array_values(array_filter(
             array_map('trim', preg_split('/\r\n\r\n|\n\n/', (string) ($settings['director_greeting_body'] ?? '')) ?: [])
         ));
+        $heroImage = $settings['hero_image'] ?? 'images/hero_kampus.jpg';
+        $directorPhoto = $settings['director_photo'] ?? 'images/direktur_portrait.jpg';
+        $facilityImage = $settings['facility_section_image'] ?? 'images/fasilitas_lab.jpg';
+        $heroImageUrl = str_starts_with($heroImage, 'http') ? $heroImage : asset($heroImage);
+        $directorPhotoUrl = str_starts_with($directorPhoto, 'http') ? $directorPhoto : asset($directorPhoto);
+        $facilityImageUrl = str_starts_with($facilityImage, 'http') ? $facilityImage : asset($facilityImage);
     @endphp
 
     {{-- Hero --}}
@@ -58,7 +64,7 @@
 
             <div class="lg:col-span-6">
                 <img
-                    src="{{ asset($settings['hero_image'] ?? 'images/hero_kampus.jpg') }}"
+                    src="{{ $heroImageUrl }}"
                     alt="Gedung utama kampus {{ $settings['site_name'] ?? 'Politeknik Nusantara' }} yang modern"
                     class="w-full h-56 sm:h-80 lg:h-[420px] object-cover rounded-lg border border-light-outline"
                 >
@@ -71,7 +77,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-center">
             <div class="hidden lg:block lg:col-span-4">
                 <img
-                    src="{{ asset($settings['director_photo'] ?? 'images/direktur_portrait.jpg') }}"
+                    src="{{ $directorPhotoUrl }}"
                     alt="{{ $settings['director_name'] ?? 'Direktur' }}"
                     class="w-full h-[380px] object-cover rounded-lg border border-light-outline-variant"
                 >
@@ -85,7 +91,7 @@
 
                 <div class="flex lg:hidden items-center gap-gutter-md">
                     <img
-                        src="{{ asset($settings['director_photo'] ?? 'images/direktur_portrait.jpg') }}"
+                        src="{{ $directorPhotoUrl }}"
                         alt="{{ $settings['director_name'] ?? 'Direktur' }}"
                         class="w-20 h-24 object-cover rounded border border-light-outline-variant shrink-0"
                     >
@@ -252,7 +258,7 @@
 
             <div class="lg:col-span-6">
                 <img
-                    src="{{ asset($settings['facility_section_image'] ?? 'images/fasilitas_lab.jpg') }}"
+                    src="{{ $facilityImageUrl }}"
                     alt="Laboratorium otomasi dan robotika modern di {{ $settings['site_name'] ?? 'Politeknik Nusantara' }}"
                     class="w-full h-56 sm:h-80 lg:h-[380px] object-cover rounded-lg border border-light-outline-variant"
                 >

@@ -35,7 +35,7 @@
         <x-admin.field-error name="image" />
         @if ($isEdit && $article->image_path)
             <div class="flex items-center gap-3 pt-1">
-                <img src="{{ asset($article->image_path) }}" alt="{{ $article->title }}" class="w-16 h-12 object-cover rounded border border-light-outline-variant">
+                <img src="{{ str_starts_with($article->image_path, 'http') ? $article->image_path : asset($article->image_path) }}" alt="{{ $article->title }}" class="w-16 h-12 object-cover rounded border border-light-outline-variant">
                 <label class="inline-flex items-center gap-2 font-body text-body-sm text-light-on-surface-variant cursor-pointer">
                     <input type="checkbox" name="remove_image" value="1" class="rounded border-light-outline-variant text-light-secondary focus:ring-light-secondary">
                     <span>Hapus gambar</span>

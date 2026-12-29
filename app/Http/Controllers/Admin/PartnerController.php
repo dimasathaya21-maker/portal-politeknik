@@ -4,12 +4,12 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Partner;
+use App\Support\MediaStorage;
 use App\Support\SlugHelper;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class PartnerController extends Controller
 {
@@ -35,8 +35,7 @@ class PartnerController extends Controller
         $validated['is_active'] = $request->boolean('is_active');
 
         if ($request->hasFile('logo')) {
-            $path = $request->file('logo')->store('partners', 'public');
-            $validated['logo_path'] = 'storage/'.$path;
+            $validated['logo_path'] = MediaStorage::upload($request->file('logo'), 'partners');
         }
 
         unset($validated['logo']);
@@ -60,11 +59,10 @@ class PartnerController extends Controller
         $validated['is_active'] = $request->boolean('is_active');
 
         if ($request->hasFile('logo')) {
-            $this->deleteStoredLogo($partner->logo_path);
-            $path = $request->file('logo')->store('partners', 'public');
-            $validated['logo_path'] = 'storage/'.$path;
+            MediaStorage::delete($partner->logo_path);
+            $validated['logo_path'] = MediaStorage::upload($request->file('logo'), 'partners');
         } elseif ($request->boolean('remove_logo')) {
-            $this->deleteStoredLogo($partner->logo_path);
+            MediaStorage::delete($partner->logo_path);
             $validated['logo_path'] = null;
         }
 
@@ -88,7 +86,7 @@ class PartnerController extends Controller
         try {
             $logoPath = $partner->logo_path;
             $partner->delete();
-            $this->deleteStoredLogo($logoPath);
+            MediaStorage::delete($logoPath);
         } catch (QueryException) {
             return redirect()
                 ->route('admin.partners.index')
@@ -122,12 +120,5 @@ class PartnerController extends Controller
             'logo.mimes' => 'Format logo harus JPG, PNG, atau WebP.',
             'logo.max' => 'Ukuran logo maksimal 1 MB.',
         ]);
-    }
-
-    private function deleteStoredLogo(?string $logoPath): void
-    {
-        if ($logoPath && str_starts_with($logoPath, 'storage/')) {
-            Storage::disk('public')->delete(substr($logoPath, strlen('storage/')));
-        }
     }
 }
