@@ -1,7 +1,0 @@
-Siapkan project Laravel ini agar bisa di-deploy ke Vercel dengan database Supabase PostgreSQL:
-1. Buat vercel.json dan api/index.php memakai runtime komunitas vercel-php versi terbaru yang mendukung Laravel 13 (cek dokumentasinya).
-2. Pastikan CSS dan JS hasil Vite ter-build dan tampil di Vercel.
-3. Arahkan cache dan view hasil kompilasi ke /tmp, log ke stderr, session memakai cookie atau database, dan percayai proxy agar URL memakai HTTPS.
-4. Penyimpanan Vercel tidak permanen, jadi upload logo di versi online harus ke Supabase Storage. Di lokal tetap memakai storage biasa.
-5. Buat .vercelignore. Jangan menulis password atau key di file mana pun yang masuk Git.
-Jangan mengubah tampilan. Di akhir, berikan daftar nama environment variable yang harus saya isi di Vercel, tanpa nilainya.

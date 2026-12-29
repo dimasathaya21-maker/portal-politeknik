@@ -1,1 +1,0 @@
-Buat halaman HTML statis di prototype/index.html berdasarkan design/beranda-desktop.png dan docs/PRD.md. Cukup berisi navbar, hero, mitra industri, lowongan magang terbaru, dan footer. Gunakan Tailwind CDN dan buat responsif untuk lebar 360 px dan 1366 px. Jangan mengubah file lain.

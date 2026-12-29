@@ -1,54 +1,63 @@
-# PRD: Portal Politeknik (Project 2)
+# PRD Portal Politeknik Nusantara (nama fiktif)
 
-## 1. Ringkasan
-Portal web politeknik (nama contoh: **Politeknik Nusantara**, silakan ganti) berisi informasi kampus, mitra industri, dan lowongan magang.
+## 1. Latar belakang
+Calon mahasiswa, mahasiswa, dan masyarakat membutuhkan satu tempat untuk mendapat informasi kampus. Jurnal ilmiah institusi beserta edisi terbitnya juga perlu mudah ditemukan.
 
-**Pengguna:** calon mahasiswa, mahasiswa, mitra/masyarakat, dan admin kampus.
+## 2. Tujuan
+- Menyajikan informasi kampus yang jelas dan terbaru.
+- Menampilkan katalog jurnal ilmiah institusi.
+- Memudahkan pembaca menelusuri edisi terbit tiap jurnal.
+- Memudahkan admin mengelola konten tanpa mengubah kode.
 
-## 2. Fitur publik (tanpa login)
-- Hero, sambutan direktur, visi-misi
-- Berita dan pengumuman (daftar dan detail)
-- Program studi dan fasilitas
-- **Mitra industri:** daftar logo, nama, bidang, dan situs web
-- **Lowongan magang:** daftar, pencarian posisi, filter mitra, halaman detail (deskripsi, syarat, kuota, batas daftar, tautan daftar)
-- Footer: alamat, kontak, media sosial
-
-## 3. Fitur admin (wajib login)
-- Login dan logout
-- Dashboard: jumlah mitra, lowongan aktif, berita
-- CRUD mitra industri dan lowongan magang
-- CRUD berita, pengumuman, program studi, fasilitas
-- Ubah sambutan dan visi-misi
-
-## 4. Hak akses
-| Peran | Hak |
+## 3. Pengguna
+| Pengguna | Kebutuhan |
 |---|---|
-| Pengunjung | Hanya melihat halaman publik |
-| Admin | Mengelola semua data |
+| Calon mahasiswa | Program studi, fasilitas, visi-misi |
+| Mahasiswa | Berita dan pengumuman |
+| Dosen, peneliti, dan masyarakat | Katalog jurnal dan edisi terbit |
+| Admin | Mengelola konten |
 
-Pendaftaran akun admin tidak dibuka untuk umum; akun dibuat lewat seeder.
+## 4. Fitur publik
+- Hero, sambutan, visi-misi, footer
+- Berita dan pengumuman
+- Program studi dan fasilitas
+- Katalog jurnal (daftar dan detail)
+- Edisi terbit (daftar per jurnal dan detail)
 
-## 5. Data
-**partners:** id, name, slug, sector, logo_path, website, address, description, is_active, timestamps
+## 5. Fitur admin
+- Login dan logout
+- CRUD berita, pengumuman, program studi, fasilitas
+- CRUD jurnal dan edisi terbit
 
-**internships:** id, partner_id (FK), title, slug, description, requirements, location, quota, deadline, apply_url, is_published, timestamps
+## 6. Hak akses
+| Peran | Boleh |
+|---|---|
+| Pengunjung | Melihat halaman publik |
+| Admin | Login dan mengelola semua konten |
 
-Relasi: satu mitra memiliki banyak lowongan.
+## 7. Data
+| Tabel | Kolom |
+|---|---|
+| settings | pengaturan hero, sambutan, visi-misi, footer |
+| users | id, name, email, password |
+| news | id, title, slug, content, image_path, published_at |
+| announcements | id, title, slug, content, published_at |
+| study_programs | id, name, slug, description |
+| facilities | id, name, description, image_path |
+| journals | id, name, slug, issn, description, cover_image |
+| issues | id, journal_id, volume, number, year, title, file_url, published_at |
 
-**Data pendukung:** users, news, announcements, study_programs, facilities, settings.
+Satu jurnal memiliki banyak edisi (relasi one-to-many).
 
-## 6. Aturan
-- Lowongan tampil jika `is_published` aktif, mitranya aktif, dan batas daftar belum lewat.
-- Mitra yang masih memiliki lowongan tidak bisa dihapus.
-- Kuota minimal 1. Logo berupa JPG/PNG/WebP, maksimal 1 MB.
+Sambutan dan visi-misi dikelola admin lewat tabel settings. Kolom tambahan yang sudah ada di kode tetap dipertahankan.
 
-## 7. Teknis
-Laravel 13, Blade, Tailwind CSS, Alpine.js, MySQL (lokal), PostgreSQL Supabase dan Vercel (online). Query harus jalan di MySQL dan PostgreSQL. File unggahan versi online disimpan di Supabase Storage, karena penyimpanan Vercel tidak permanen.
+## 8. Teknologi
+Laravel 13, Blade, Tailwind CSS, Alpine.js, MySQL (lokal), PostgreSQL di Supabase, dan Vercel (online).
 
-## 8. Kriteria selesai
-- [ ] Semua fitur publik tampil dengan data dari database
-- [ ] CRUD mitra dan lowongan berjalan dengan validasi
-- [ ] Halaman admin tidak bisa dibuka tanpa login
+## 9. Kriteria selesai
 - [ ] Rapi di lebar 360 px dan 1366 px
-- [ ] Bisa diakses online
-- [ ] `.env` dan API key tidak ada di GitHub
+- [ ] Semua fitur publik tampil
+- [ ] CRUD admin berjalan dan hasilnya tampil di halaman publik
+- [ ] Halaman admin tidak bisa dibuka tanpa login
+- [ ] Versi online bisa diakses
+- [ ] File .env, API key, dan password tidak ada di GitHub

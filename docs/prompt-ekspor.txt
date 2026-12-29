@@ -1,4 +1,0 @@
-Gunakan MCP Stitch untuk mengambil proyek "Portal Web Politeknik Nusantara". Unduh semua screen (desktop dan mobile) beserta design system-nya ke folder design/ di project ini. Simpan kode HTML dan gambar screenshot tiap screen dengan nama file yang jelas, dan design system sebagai design/DESIGN.md. Gunakan versi screen terbaru hasil revisi. Jangan mengubah file lain.
-
-Perbaikan (karena file tersimpan di folder workspace lain):
-Folder D:\laragon\www\portal-politeknik\design masih kosong. Di mana file desainnya kamu simpan? Simpan semua HTML, screenshot, dan DESIGN.md tepat di D:\laragon\www\portal-politeknik\design, lalu tampilkan daftar file di folder itu.
