@@ -37,7 +37,7 @@ class FacilitySeeder extends Seeder
             [
                 'name' => 'Teaching Factory Kampus',
                 'slug' => 'teaching-factory-kampus',
-                'description' => 'Unit produksi bersama mitra industri nasional.',
+                'description' => 'Unit produksi terapan dan pengembangan prototipe riset kampus.',
                 'image_path' => null,
                 'sort_order' => 4,
                 'is_active' => true,

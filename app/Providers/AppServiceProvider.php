@@ -25,7 +25,7 @@ class AppServiceProvider extends ServiceProvider
         }
 
         View::composer(
-            ['layouts.public', 'layouts.admin', 'home', 'partners.*', 'internships.*', 'news.*', 'announcements.*', 'admin.*'],
+            ['layouts.public', 'layouts.admin', 'home', 'news.*', 'announcements.*', 'admin.*'],
             function ($view): void {
                 if (! $view->offsetExists('settings')) {
                     $settings = Schema::hasTable('settings')

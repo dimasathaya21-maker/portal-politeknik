@@ -29,16 +29,16 @@
                 @endif
 
                 <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-primary text-balance">
-                    {{ $settings['hero_title'] ?? 'Mencetak Talenta Vokasi Siap Industri & Berdaya Saing Global' }}
+                    {{ $settings['hero_title'] ?? 'Mencetak Talenta Vokasi Unggul & Mengembangkan Riset Terapan' }}
                 </h1>
 
                 <p class="font-body text-body-md lg:text-body-lg text-light-primary-container text-pretty max-w-prose">
-                    {{ $settings['hero_subtitle'] ?? 'Politeknik Nusantara menghubungkan kurikulum terapan berbasis praktik langsung dengan mitra industri nasional dan multinasional.' }}
+                    {{ $settings['hero_subtitle'] ?? 'Politeknik Nusantara menyajikan informasi akademik terbaru, profil program studi, serta katalog jurnal ilmiah dan edisi terbit institusi dalam satu portal terpadu.' }}
                 </p>
 
                 <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-gutter-sm sm:gap-gutter-md">
-                    <x-button :href="route('internships.index')" variant="accent" class="px-6 py-3">
-                        <span>Jelajahi Lowongan Magang</span>
+                    <x-button :href="route('news.index')" variant="accent" class="px-6 py-3">
+                        <span>Lihat Berita Terbaru</span>
                         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
                     </x-button>
                     <x-button href="#program-studi" variant="outline" class="px-6 py-3 hover:bg-light-primary-container">
@@ -48,16 +48,16 @@
 
                 <div class="grid grid-cols-3 gap-gutter-md lg:gap-gutter-lg pt-gutter-md border-t border-light-outline">
                     <div>
-                        <p class="font-headline text-headline-sm lg:text-headline-md text-light-on-primary tabular-nums">{{ $settings['hero_stat_partners'] ?? $activePartnerCount }}</p>
-                        <p class="font-body text-body-sm text-light-primary-container">Mitra Industri Aktif</p>
-                    </div>
-                    <div>
-                        <p class="font-headline text-headline-sm lg:text-headline-md text-light-on-primary tabular-nums">{{ $settings['hero_stat_absorption'] ?? '94%' }}</p>
-                        <p class="font-body text-body-sm text-light-primary-container">Serapan Lulusan 6 Bulan</p>
-                    </div>
-                    <div>
-                        <p class="font-headline text-headline-sm lg:text-headline-md text-light-on-primary tabular-nums">{{ $settings['hero_stat_programs'] ?? $studyPrograms->count() }}</p>
+                        <p class="font-headline text-headline-sm lg:text-headline-md text-light-on-primary tabular-nums">{{ $studyProgramCount }}</p>
                         <p class="font-body text-body-sm text-light-primary-container">Program Studi Terapan</p>
+                    </div>
+                    <div>
+                        <p class="font-headline text-headline-sm lg:text-headline-md text-light-on-primary tabular-nums">{{ $facilityCount }}</p>
+                        <p class="font-body text-body-sm text-light-primary-container">Fasilitas Kampus</p>
+                    </div>
+                    <div>
+                        <p class="font-headline text-headline-sm lg:text-headline-md text-light-on-primary tabular-nums">{{ $newsCount }}</p>
+                        <p class="font-body text-body-sm text-light-primary-container">Berita Terpublikasi</p>
                     </div>
                 </div>
             </div>
@@ -86,7 +86,7 @@
             <div class="lg:col-span-8 flex flex-col gap-gutter-md">
                 <span class="font-label text-label-md lg:text-label-lg text-light-secondary">Sambutan Direktur</span>
                 <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary text-balance">
-                    {{ $settings['director_greeting_title'] ?? 'Sinergi Kampus dan Industri untuk Kemandirian Teknologi Bangsa' }}
+                    {{ $settings['director_greeting_title'] ?? 'Sinergi Pendidikan Vokasi dan Publikasi Ilmiah untuk Kemajuan Bangsa' }}
                 </h2>
 
                 <div class="flex lg:hidden items-center gap-gutter-md">
@@ -182,7 +182,7 @@
             <div class="lg:col-span-5 flex flex-col gap-gutter-md p-gutter-lg lg:p-gutter-xl rounded-lg bg-light-primary text-light-on-primary">
                 <span class="font-label text-label-md lg:text-label-lg text-accent-soft">Visi Institusi</span>
                 <h2 class="font-headline text-headline-sm lg:text-headline-md text-light-on-primary text-balance">
-                    {{ $settings['vision'] ?? 'Menjadi Politeknik Unggulan Berstandar Internasional yang Inovatif dan Adaptif terhadap Industri pada Tahun 2035.' }}
+                    {{ $settings['vision'] ?? 'Menjadi Politeknik Unggulan Berstandar Internasional yang Inovatif dalam Pendidikan Vokasi dan Riset Terapan pada Tahun 2035.' }}
                 </h2>
             </div>
 
@@ -210,7 +210,7 @@
                     <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary">Program Studi Unggulan</h2>
                 </div>
                 <p class="font-body text-body-md text-light-on-surface-variant max-w-md lg:text-right">
-                    Kurikulum 70% praktik laboratorium dan proyek industri bersama dosen praktisi.
+                    Kurikulum 70% praktik laboratorium, riset terapan, dan proyek akademik bersama dosen berpengalaman.
                 </p>
             </div>
 
@@ -240,10 +240,10 @@
             <div class="lg:col-span-6 flex flex-col gap-gutter-md">
                 <span class="font-label text-label-md lg:text-label-lg text-light-secondary">Infrastruktur Kampus</span>
                 <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary text-balance">
-                    {{ $settings['facility_section_title'] ?? 'Fasilitas Laboratorium Berstandar Industri' }}
+                    {{ $settings['facility_section_title'] ?? 'Fasilitas Laboratorium & Akademik Terpadu' }}
                 </h2>
                 <p class="font-body text-body-md lg:text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
-                    {{ $settings['facility_section_subtitle'] ?? 'Setiap jurusan dilengkapi bengkel kerja dan laboratorium terapan yang dirancang menyerupai lingkungan kerja nyata di perusahaan mitra.' }}
+                    {{ $settings['facility_section_subtitle'] ?? 'Setiap jurusan dilengkapi bengkel kerja, laboratorium riset terapan, dan ruang baca ilmiah untuk mendukung pembelajaran serta publikasi kampus.' }}
                 </p>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-sm">
@@ -263,56 +263,6 @@
                     class="w-full h-56 sm:h-80 lg:h-[380px] object-cover rounded-lg border border-light-outline-variant"
                 >
             </div>
-        </div>
-    </section>
-
-    {{-- Mitra Industri --}}
-    <section class="bg-light-surface-container-low py-section-sm lg:py-section border-t border-light-outline-variant">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-gutter-lg flex flex-col gap-gutter-lg">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
-                <div>
-                    <span class="font-label text-label-md lg:text-label-lg text-light-secondary">Jejaring Kemitraan</span>
-                    <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary">Mitra Industri</h2>
-                </div>
-                <x-button :href="route('partners.index')" variant="primary" class="self-start sm:self-auto">
-                    <span>Lihat Semua Mitra</span>
-                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
-                </x-button>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md lg:gap-gutter-lg items-stretch">
-                @foreach ($partners as $partner)
-                    <x-partner-card :partner="$partner" :compact="true" />
-                @endforeach
-            </div>
-        </div>
-    </section>
-
-    {{-- Lowongan Magang Terbaru --}}
-    <section class="bg-light-primary-container py-section-sm lg:py-section border-t border-light-outline-variant">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-gutter-lg flex flex-col gap-gutter-lg">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
-                <div>
-                    <span class="font-label text-label-md lg:text-label-lg text-light-secondary">Karier & Pemagangan</span>
-                    <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary">Lowongan Magang Terbaru</h2>
-                </div>
-                <x-button :href="route('internships.index')" variant="accent" class="self-start sm:self-auto">
-                    <span>Lihat Semua Lowongan</span>
-                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
-                </x-button>
-            </div>
-
-            @if ($latestInternships->isNotEmpty())
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md lg:gap-gutter-lg items-stretch">
-                    @foreach ($latestInternships as $internship)
-                        <x-internship-card :internship="$internship" :show-days-remaining="false" />
-                    @endforeach
-                </div>
-            @else
-                <div class="p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-center">
-                    <p class="font-body text-body-md text-light-on-surface-variant">Saat ini belum ada lowongan magang yang dibuka.</p>
-                </div>
-            @endif
         </div>
     </section>
 @endsection

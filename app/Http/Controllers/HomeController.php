@@ -4,9 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Announcement;
 use App\Models\Facility;
-use App\Models\Internship;
 use App\Models\News;
-use App\Models\Partner;
 use App\Models\StudyProgram;
 use Illuminate\Contracts\View\View;
 
@@ -36,29 +34,18 @@ class HomeController extends Controller
             ->limit(4)
             ->get();
 
-        $partners = Partner::query()
-            ->active()
-            ->orderBy('name')
-            ->limit(4)
-            ->get();
-
-        $latestInternships = Internship::query()
-            ->active()
-            ->with('partner')
-            ->orderBy('deadline')
-            ->limit(3)
-            ->get();
-
-        $activePartnerCount = Partner::query()->active()->count();
+        $studyProgramCount = StudyProgram::query()->active()->count();
+        $facilityCount = Facility::query()->active()->count();
+        $newsCount = News::query()->published()->count();
 
         return view('home', compact(
             'latestNews',
             'latestAnnouncements',
             'studyPrograms',
             'facilities',
-            'partners',
-            'latestInternships',
-            'activePartnerCount',
+            'studyProgramCount',
+            'facilityCount',
+            'newsCount',
         ));
     }
 }

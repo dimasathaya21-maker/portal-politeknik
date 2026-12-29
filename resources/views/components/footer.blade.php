@@ -6,7 +6,7 @@
     $email = $settings['email'] ?? 'humas@poltek-nusantara.ac.id';
     $phone = $settings['phone'] ?? '(022) 731-4580';
     $copyright = $settings['footer_copyright'] ?? '© 2026 Politeknik Nusantara. Hak Cipta Dilindungi.';
-    $tagline = $settings['footer_tagline'] ?? 'Portal Akademik & Pemagangan Industri';
+    $tagline = $settings['footer_tagline'] ?? 'Portal Informasi Kampus & Jurnal Ilmiah';
 
     $socials = array_filter([
         ['label' => 'Instagram', 'url' => $settings['social_instagram'] ?? null, 'icon' => 'photo_camera'],
@@ -46,8 +46,6 @@
         <div class="md:col-span-3 flex flex-col gap-gutter-sm">
             <h3 class="font-headline text-title-md text-light-on-primary">Navigasi Portal</h3>
             <a href="{{ route('home') }}" class="font-body text-body-md text-light-primary-container hover:text-light-on-primary transition-colors duration-state-change">Beranda</a>
-            <a href="{{ route('partners.index') }}" class="font-body text-body-md text-light-primary-container hover:text-light-on-primary transition-colors duration-state-change">Mitra Industri</a>
-            <a href="{{ route('internships.index') }}" class="font-body text-body-md text-light-primary-container hover:text-light-on-primary transition-colors duration-state-change">Lowongan Magang</a>
             <a href="{{ route('news.index') }}" class="font-body text-body-md text-light-primary-container hover:text-light-on-primary transition-colors duration-state-change">Berita Kampus</a>
             <a href="{{ route('announcements.index') }}" class="font-body text-body-md text-light-primary-container hover:text-light-on-primary transition-colors duration-state-change">Pengumuman</a>
         </div>

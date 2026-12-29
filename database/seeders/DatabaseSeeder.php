@@ -12,8 +12,6 @@ class DatabaseSeeder extends Seeder
             SettingSeeder::class,
             StudyProgramSeeder::class,
             FacilitySeeder::class,
-            PartnerSeeder::class,
-            InternshipSeeder::class,
             NewsSeeder::class,
             AnnouncementSeeder::class,
         ]);

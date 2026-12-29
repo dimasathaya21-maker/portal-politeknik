@@ -5,7 +5,7 @@ description: "Sistem desain portal resmi Politeknik Nusantara yang modern, bersi
 
 ## Overview
 
-Politeknik Nusantara adalah institusi pendidikan tinggi vokasi unggulan yang menjembatani mahasiswa dengan industri modern. Sistem desain ini mengusung gaya **Corporate / Modern** yang bersih, terstruktur, dan kredibel—dirancang untuk melayani calon mahasiswa, mahasiswa aktif, dosen, serta mitra industri.
+Politeknik Nusantara adalah institusi pendidikan tinggi vokasi unggulan yang mengembangkan pembelajaran terapan dan publikasi jurnal ilmiah. Sistem desain ini mengusung gaya **Corporate / Modern** yang bersih, terstruktur, dan kredibel—dirancang untuk melayani calon mahasiswa, mahasiswa aktif, dosen, peneliti, serta masyarakat.
 
 Komposisi visual mengutamakan keterbacaan tinggi di atas latar putih yang lapang, dipadukan dengan biru tua sebagai warna otoritas akademik dan oranye sebagai aksen energi vokasi serta ajakan bertindak (CTA).
 
@@ -197,7 +197,7 @@ Hierarki visual dibangun melalui **Tonal Layers** dan **Low-Contrast Outlines** 
 
 ## Shapes
 
-Bahasa bentuk mengedepankan sudut membulat yang rapi dan modern: `8px` (`DEFAULT`) untuk tombol dan kolom input, `12px` (`md`) untuk kartu konten dan lowongan magang, `16px` (`lg`) untuk panel hero atau blok sambutan, dan `9999px` (`full`) untuk lencana kategori serta chip filter.
+Bahasa bentuk mengedepankan sudut membulat yang rapi dan modern: `8px` (`DEFAULT`) untuk tombol dan kolom input, `12px` (`md`) untuk kartu konten dan katalog jurnal, `16px` (`lg`) untuk panel hero atau blok sambutan, dan `9999px` (`full`) untuk lencana kategori serta chip filter.
 
 ```yaml
 rounded:
@@ -231,9 +231,9 @@ motion:
 
 ## Voice & Content Strategy
 
-- **Gaya bahasa:** Formal-hangat, informatif, lugas, dan berbahasa Indonesia baku yang mudah dipahami mahasiswa maupun mitra industri. Hindari jargon berlebihan atau kalimat promosi klise.
+- **Gaya bahasa:** Formal-hangat, informatif, lugas, dan berbahasa Indonesia baku yang mudah dipahami mahasiswa, dosen, peneliti, maupun masyarakat. Hindari jargon berlebihan atau kalimat promosi klise.
 - **Kapitalisasi:** Gunakan *Title Case* untuk nama institusi, nama program studi, dan judul bagian; gunakan *Sentence case* untuk paragraf, label input, dan tautan navigasi sekunder.
-- **Label tombol:** Gunakan kata kerja tindakan yang jelas dan spesifik, seperti `Lihat Lowongan`, `Daftar Magang`, `Kunjungi Situs`, dan `Cari Lowongan`.
+- **Label tombol:** Gunakan kata kerja tindakan yang jelas dan spesifik, seperti `Lihat Jurnal`, `Baca Edisi`, `Unduh Naskah`, dan `Cari Jurnal`.
 - **Format angka & tanggal:** Gunakan format tanggal Indonesia (`28 Desember 2026`, `15 Januari 2027`) dan angka kuota yang konsisten (`12 Kuota`, `32 Program Studi`).
 
 ## Components

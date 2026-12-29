@@ -6,8 +6,8 @@
 
     $navItems = [
         ['label' => 'Beranda', 'route' => 'home', 'active' => request()->routeIs('home')],
-        ['label' => 'Mitra Industri', 'route' => 'partners.index', 'active' => request()->routeIs('partners.*')],
-        ['label' => 'Lowongan Magang', 'route' => 'internships.index', 'active' => request()->routeIs('internships.*')],
+        ['label' => 'Berita', 'route' => 'news.index', 'active' => request()->routeIs('news.*')],
+        ['label' => 'Pengumuman', 'route' => 'announcements.index', 'active' => request()->routeIs('announcements.*')],
     ];
 @endphp
 
@@ -34,12 +34,6 @@
                 </a>
             @endforeach
         </nav>
-
-        <div class="hidden md:flex items-center gap-gutter-sm">
-            <x-button :href="route('internships.index')" variant="accent">
-                Cari Magang
-            </x-button>
-        </div>
 
         <button
             type="button"
@@ -68,10 +62,5 @@
                 {{ $item['label'] }}
             </a>
         @endforeach
-        <div class="pt-gutter-sm border-t border-light-outline-variant">
-            <x-button :href="route('internships.index')" variant="accent" class="w-full">
-                Cari Magang
-            </x-button>
-        </div>
     </nav>
 </header>
