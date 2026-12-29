@@ -16,6 +16,8 @@
     $siteName = $settings['site_name'] ?? 'Politeknik Nusantara';
     $navItems = [
         ['label' => 'Dashboard', 'icon' => 'dashboard', 'route' => 'admin.dashboard', 'active' => request()->routeIs('admin.dashboard')],
+        ['label' => 'Jurnal Ilmiah', 'icon' => 'menu_book', 'route' => 'admin.journals.index', 'active' => request()->routeIs('admin.journals.*')],
+        ['label' => 'Edisi Terbit', 'icon' => 'library_books', 'route' => 'admin.issues.index', 'active' => request()->routeIs('admin.issues.*')],
         ['label' => 'Berita', 'icon' => 'newspaper', 'route' => 'admin.news.index', 'active' => request()->routeIs('admin.news.*')],
         ['label' => 'Pengumuman', 'icon' => 'campaign', 'route' => 'admin.announcements.index', 'active' => request()->routeIs('admin.announcements.*')],
         ['label' => 'Program Studi', 'icon' => 'school', 'route' => 'admin.study-programs.index', 'active' => request()->routeIs('admin.study-programs.*')],

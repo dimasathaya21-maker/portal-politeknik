@@ -4,6 +4,8 @@ use App\Http\Controllers\Admin\AnnouncementController as AdminAnnouncementContro
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\FacilityController as AdminFacilityController;
+use App\Http\Controllers\Admin\IssueController as AdminIssueController;
+use App\Http\Controllers\Admin\JournalController as AdminJournalController;
 use App\Http\Controllers\Admin\NewsController as AdminNewsController;
 use App\Http\Controllers\Admin\ProfileSettingController;
 use App\Http\Controllers\Admin\StudyProgramController as AdminStudyProgramController;
@@ -37,6 +39,8 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function (): v
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/', DashboardController::class)->name('dashboard');
 
+    Route::resource('journals', AdminJournalController::class)->except('show');
+    Route::resource('issues', AdminIssueController::class)->except('show');
     Route::resource('news', AdminNewsController::class)->except('show');
     Route::resource('announcements', AdminAnnouncementController::class)->except('show');
     Route::resource('study-programs', AdminStudyProgramController::class)->except('show');
