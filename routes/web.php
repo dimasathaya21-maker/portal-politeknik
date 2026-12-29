@@ -9,11 +9,16 @@ use App\Http\Controllers\Admin\ProfileSettingController;
 use App\Http\Controllers\Admin\StudyProgramController as AdminStudyProgramController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\JournalController;
 use App\Http\Controllers\NewsController;
 use Illuminate\Support\Facades\Route;
 
 // Halaman publik
 Route::get('/', HomeController::class)->name('home');
+
+Route::get('/jurnal', [JournalController::class, 'index'])->name('journals.index');
+Route::get('/jurnal/{slug}', [JournalController::class, 'show'])->name('journals.show');
+Route::get('/jurnal/{slug}/edisi/{issue}', [JournalController::class, 'showIssue'])->name('journals.issues.show');
 
 Route::get('/berita', [NewsController::class, 'index'])->name('news.index');
 Route::get('/berita/{slug}', [NewsController::class, 'show'])->name('news.show');

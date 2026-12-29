@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Announcement;
 use App\Models\Facility;
+use App\Models\Issue;
+use App\Models\Journal;
 use App\Models\News;
 use App\Models\StudyProgram;
 use Illuminate\Contracts\View\View;
@@ -34,18 +36,35 @@ class HomeController extends Controller
             ->limit(4)
             ->get();
 
+        $journals = Journal::query()
+            ->withCount('issues')
+            ->orderBy('name')
+            ->limit(3)
+            ->get();
+
+        $latestIssues = Issue::query()
+            ->with('journal')
+            ->orderByDesc('published_at')
+            ->orderByDesc('year')
+            ->orderByDesc('volume')
+            ->orderByDesc('number')
+            ->limit(3)
+            ->get();
+
         $studyProgramCount = StudyProgram::query()->active()->count();
-        $facilityCount = Facility::query()->active()->count();
-        $newsCount = News::query()->published()->count();
+        $journalCount = Journal::query()->count();
+        $issueCount = Issue::query()->count();
 
         return view('home', compact(
             'latestNews',
             'latestAnnouncements',
             'studyPrograms',
             'facilities',
+            'journals',
+            'latestIssues',
             'studyProgramCount',
-            'facilityCount',
-            'newsCount',
+            'journalCount',
+            'issueCount',
         ));
     }
 }

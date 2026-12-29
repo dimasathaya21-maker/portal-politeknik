@@ -46,6 +46,7 @@
         <div class="md:col-span-3 flex flex-col gap-gutter-sm">
             <h3 class="font-headline text-title-md text-light-on-primary">Navigasi Portal</h3>
             <a href="{{ route('home') }}" class="font-body text-body-md text-light-primary-container hover:text-light-on-primary transition-colors duration-state-change">Beranda</a>
+            <a href="{{ route('journals.index') }}" class="font-body text-body-md text-light-primary-container hover:text-light-on-primary transition-colors duration-state-change">Katalog Jurnal</a>
             <a href="{{ route('news.index') }}" class="font-body text-body-md text-light-primary-container hover:text-light-on-primary transition-colors duration-state-change">Berita Kampus</a>
             <a href="{{ route('announcements.index') }}" class="font-body text-body-md text-light-primary-container hover:text-light-on-primary transition-colors duration-state-change">Pengumuman</a>
         </div>

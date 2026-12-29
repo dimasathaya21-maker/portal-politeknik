@@ -37,8 +37,8 @@
                 </p>
 
                 <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-gutter-sm sm:gap-gutter-md">
-                    <x-button :href="route('news.index')" variant="accent" class="px-6 py-3">
-                        <span>Lihat Berita Terbaru</span>
+                    <x-button :href="route('journals.index')" variant="accent" class="px-6 py-3">
+                        <span>Jelajahi Katalog Jurnal</span>
                         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
                     </x-button>
                     <x-button href="#program-studi" variant="outline" class="px-6 py-3 hover:bg-light-primary-container">
@@ -52,12 +52,12 @@
                         <p class="font-body text-body-sm text-light-primary-container">Program Studi Terapan</p>
                     </div>
                     <div>
-                        <p class="font-headline text-headline-sm lg:text-headline-md text-light-on-primary tabular-nums">{{ $facilityCount }}</p>
-                        <p class="font-body text-body-sm text-light-primary-container">Fasilitas Kampus</p>
+                        <p class="font-headline text-headline-sm lg:text-headline-md text-light-on-primary tabular-nums">{{ $journalCount }}</p>
+                        <p class="font-body text-body-sm text-light-primary-container">Jurnal Ilmiah</p>
                     </div>
                     <div>
-                        <p class="font-headline text-headline-sm lg:text-headline-md text-light-on-primary tabular-nums">{{ $newsCount }}</p>
-                        <p class="font-body text-body-sm text-light-primary-container">Berita Terpublikasi</p>
+                        <p class="font-headline text-headline-sm lg:text-headline-md text-light-on-primary tabular-nums">{{ $issueCount }}</p>
+                        <p class="font-body text-body-sm text-light-primary-container">Edisi Terbit</p>
                     </div>
                 </div>
             </div>
@@ -263,6 +263,62 @@
                     class="w-full h-56 sm:h-80 lg:h-[380px] object-cover rounded-lg border border-light-outline-variant"
                 >
             </div>
+        </div>
+    </section>
+
+    {{-- Katalog Jurnal --}}
+    <section class="bg-light-surface-container-low py-section-sm lg:py-section border-t border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-gutter-lg flex flex-col gap-gutter-lg">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+                <div>
+                    <span class="font-label text-label-md lg:text-label-lg text-light-secondary">Publikasi Ilmiah</span>
+                    <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary">Katalog Jurnal</h2>
+                </div>
+                <x-button :href="route('journals.index')" variant="primary" class="self-start sm:self-auto">
+                    <span>Lihat Semua Jurnal</span>
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </x-button>
+            </div>
+
+            @if ($journals->isNotEmpty())
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md lg:gap-gutter-lg items-stretch">
+                    @foreach ($journals as $journal)
+                        <x-journal-card :journal="$journal" />
+                    @endforeach
+                </div>
+            @else
+                <div class="p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-center">
+                    <p class="font-body text-body-md text-light-on-surface-variant">Belum ada jurnal ilmiah yang terdaftar saat ini.</p>
+                </div>
+            @endif
+        </div>
+    </section>
+
+    {{-- Edisi Terbaru --}}
+    <section class="bg-light-primary-container py-section-sm lg:py-section border-t border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-gutter-lg flex flex-col gap-gutter-lg">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+                <div>
+                    <span class="font-label text-label-md lg:text-label-lg text-light-secondary">Terbitan Terkini</span>
+                    <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary">Edisi Terbaru</h2>
+                </div>
+                <x-button :href="route('journals.index')" variant="accent" class="self-start sm:self-auto">
+                    <span>Telusuri Semua Jurnal</span>
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </x-button>
+            </div>
+
+            @if ($latestIssues->isNotEmpty())
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md lg:gap-gutter-lg items-stretch">
+                    @foreach ($latestIssues as $issue)
+                        <x-issue-card :issue="$issue" :show-journal="true" />
+                    @endforeach
+                </div>
+            @else
+                <div class="p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-center">
+                    <p class="font-body text-body-md text-light-on-surface-variant">Belum ada edisi jurnal yang diterbitkan saat ini.</p>
+                </div>
+            @endif
         </div>
     </section>
 @endsection

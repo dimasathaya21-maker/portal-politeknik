@@ -6,6 +6,7 @@
 
     $navItems = [
         ['label' => 'Beranda', 'route' => 'home', 'active' => request()->routeIs('home')],
+        ['label' => 'Jurnal', 'route' => 'journals.index', 'active' => request()->routeIs('journals.*')],
         ['label' => 'Berita', 'route' => 'news.index', 'active' => request()->routeIs('news.*')],
         ['label' => 'Pengumuman', 'route' => 'announcements.index', 'active' => request()->routeIs('announcements.*')],
     ];
@@ -35,6 +36,12 @@
             @endforeach
         </nav>
 
+        <div class="hidden md:flex items-center gap-gutter-sm">
+            <x-button :href="route('journals.index')" variant="accent">
+                Jelajahi Jurnal
+            </x-button>
+        </div>
+
         <button
             type="button"
             @click="open = !open"
@@ -62,5 +69,10 @@
                 {{ $item['label'] }}
             </a>
         @endforeach
+        <div class="pt-gutter-sm border-t border-light-outline-variant">
+            <x-button :href="route('journals.index')" variant="accent" class="w-full">
+                Jelajahi Jurnal
+            </x-button>
+        </div>
     </nav>
 </header>
