@@ -14,6 +14,12 @@ class DatabaseSeeder extends Seeder
             FacilitySeeder::class,
             NewsSeeder::class,
             AnnouncementSeeder::class,
+            JournalSeeder::class,
+            IssueSeeder::class,
         ]);
+
+        if (filled(config('admin.email')) && filled(config('admin.password'))) {
+            $this->call(AdminSeeder::class);
+        }
     }
 }
